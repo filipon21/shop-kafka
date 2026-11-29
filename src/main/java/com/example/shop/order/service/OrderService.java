@@ -1,11 +1,11 @@
 package com.example.shop.order.service;
 
-import com.example.shop.infrastructure.messaging.repository.OutboxEventRepository;
-import com.example.shop.infrastructure.outbox.entity.OutboxEvent;
-import com.example.shop.infrastructure.outbox.enumeration.OutboxStatus;
 import com.example.shop.catalog.exception.ProductNotFoundException;
 import com.example.shop.catalog.model.entity.Product;
 import com.example.shop.catalog.repository.ProductRepository;
+import com.example.shop.infrastructure.model.entity.OutboxEvent;
+import com.example.shop.infrastructure.model.enumeration.OutboxStatus;
+import com.example.shop.infrastructure.repository.OutboxEventRepository;
 import com.example.shop.order.exception.OrderNotFoundException;
 import com.example.shop.order.mapper.OrderMapper;
 import com.example.shop.order.model.dto.OrderCreatedEvent;
@@ -23,7 +23,6 @@ import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -100,12 +99,6 @@ public class OrderService {
         return orderMapper.mapOrderToCustomerOrderResponse(order);
     }
 
-    //TODO
-    @Transactional
-    public OrderResponse updateOrder(CreateOrderRequest request) {
-        return null;
-    }
-
     public List<OrderResponse> getAll() {
         return orderRepository.findAll().stream()
                 .map(orderMapper::mapOrderToCustomerOrderResponse)
@@ -129,7 +122,6 @@ public class OrderService {
                     .payload(payload)
                     .status(OutboxStatus.PENDING)
                     .retryCount(0)
-                    .createdAt(Instant.now())
                     .build();
 
             outboxEventRepository.save(outboxEvent);
