@@ -1,6 +1,7 @@
-package com.example.shop.infrastructure.outbox.entity;
+package com.example.shop.infrastructure.model.entity;
 
-import com.example.shop.infrastructure.outbox.enumeration.OutboxStatus;
+import com.example.shop.common.model.entity.BaseAuditableEntity;
+import com.example.shop.infrastructure.model.enumeration.OutboxStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,7 +15,7 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OutboxEvent {
+public class OutboxEvent extends BaseAuditableEntity {
 
     @Id
     private UUID id;
@@ -40,9 +41,6 @@ public class OutboxEvent {
 
     @Column(nullable = false)
     private Integer retryCount;
-
-    @Column(nullable = false)
-    private Instant createdAt;
 
     private Instant publishedAt;
 

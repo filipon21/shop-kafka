@@ -1,4 +1,4 @@
-package com.example.shop.infrastructure.outbox.enumeration;
+package com.example.shop.infrastructure.model.enumeration;
 
 public enum OutboxStatus {
     PENDING,
