@@ -30,7 +30,7 @@ public class OrderController {
         return ResponseEntity.created(location).body(order);
     }
 
-    @PutMapping
+    @PutMapping("/{id}")
     public ResponseEntity<Object> updateOrder(@RequestBody @Valid CreateOrderRequest request) {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).build();
     }
