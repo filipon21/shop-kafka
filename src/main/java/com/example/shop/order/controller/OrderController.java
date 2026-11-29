@@ -5,6 +5,7 @@ import com.example.shop.order.model.response.OrderResponse;
 import com.example.shop.order.service.OrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -29,9 +30,9 @@ public class OrderController {
         return ResponseEntity.created(location).body(order);
     }
 
-    @PatchMapping
-    public OrderResponse updateOrder(@RequestBody @Valid CreateOrderRequest request) {
-        return orderService.updateOrder(request);
+    @PutMapping
+    public ResponseEntity<Object> updateOrder(@RequestBody @Valid CreateOrderRequest request) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).build();
     }
 
     @GetMapping("/{id}")
