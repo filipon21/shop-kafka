@@ -8,8 +8,9 @@ import com.example.shop.order.model.response.OrderItemResponse;
 import com.example.shop.order.model.response.OrderResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface OrderMapper {
 
     OrderResponse mapOrderToCustomerOrderResponse(Order customerOrder);
