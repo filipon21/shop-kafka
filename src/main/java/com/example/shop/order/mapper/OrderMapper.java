@@ -4,8 +4,9 @@ import com.example.shop.order.model.dto.OrderCreatedEvent;
 import com.example.shop.order.model.entity.Order;
 import com.example.shop.order.model.entity.OrderItem;
 import com.example.shop.order.model.request.OrderItemRequest;
+import com.example.shop.order.model.response.OrderDetailsResponse;
 import com.example.shop.order.model.response.OrderItemResponse;
-import com.example.shop.order.model.response.OrderResponse;
+import com.example.shop.order.model.response.OrderListResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
@@ -13,7 +14,7 @@ import org.mapstruct.ReportingPolicy;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface OrderMapper {
 
-    OrderResponse mapOrderToCustomerOrderResponse(Order customerOrder);
+    OrderDetailsResponse mapOrderToOrderDetailsResponse(Order customerOrder);
 
     @Mapping(target = "orderId", source = "id")
     OrderCreatedEvent mapOrderToOrderCreatedEvent(Order order);
@@ -23,4 +24,6 @@ public interface OrderMapper {
 
     @Mapping(target = "productId", source = "product.id")
     OrderItemResponse mapOrderItemToOrderItemResponse(OrderItem orderItem);
+
+    OrderListResponse mapOrderToOrderListResponse(Order order);
 }

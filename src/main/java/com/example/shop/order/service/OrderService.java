@@ -10,11 +10,15 @@ import com.example.shop.order.model.entity.OrderItem;
 import com.example.shop.order.model.enumeration.OrderStatus;
 import com.example.shop.order.model.request.CreateOrderRequest;
 import com.example.shop.order.model.request.OrderItemRequest;
-import com.example.shop.order.model.response.OrderResponse;
+import com.example.shop.order.model.response.OrderDetailsResponse;
+import com.example.shop.order.model.response.OrderListResponse;
 import com.example.shop.order.port.OrderEventPublisher;
 import com.example.shop.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PagedModel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,7 +41,7 @@ public class OrderService {
     private final OrderMapper orderMapper;
 
     @Transactional
-    public OrderResponse createOrder(CreateOrderRequest request) {
+    public OrderDetailsResponse createOrder(CreateOrderRequest request) {
         List<OrderItemRequest> items = List.copyOf(request.items());
 
         Set<Long> productIds = items.stream()
@@ -77,21 +81,21 @@ public class OrderService {
 
         log.info("Order created: {}", order.getId());
 
-        return orderMapper.mapOrderToCustomerOrderResponse(order);
+        return orderMapper.mapOrderToOrderDetailsResponse(order);
     }
 
-    public List<OrderResponse> getAll() {
-        return orderRepository.findAll().stream()
-                .map(orderMapper::mapOrderToCustomerOrderResponse)
-                .toList();
+    public PagedModel<OrderListResponse> getAll(Pageable pageable) {
+        Page<OrderListResponse> page = orderRepository.findAll(pageable)
+                .map(orderMapper::mapOrderToOrderListResponse);
+        return new PagedModel<>(page);
     }
 
-    public OrderResponse getById(Long id) {
-        return orderMapper.mapOrderToCustomerOrderResponse(findOrder(id));
+    public OrderDetailsResponse getById(Long id) {
+        return orderMapper.mapOrderToOrderDetailsResponse(findOrder(id));
     }
 
     private Order findOrder(Long id) {
-        return orderRepository.findById(id)
+        return orderRepository.findWithItemsById(id)
                 .orElseThrow(() -> new OrderNotFoundException(id));
     }
 }
