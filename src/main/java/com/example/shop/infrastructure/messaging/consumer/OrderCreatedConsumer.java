@@ -15,7 +15,7 @@ public class OrderCreatedConsumer {
 
     @KafkaListener(
             topics = "${app.kafka.topics.orders}",
-            groupId = "${spring.kafka.consumer.group-id}"
+            groupId = "${app.kafka.consumer.group-id}"
     )
     public void consumeMessage(String message) {
         try {
