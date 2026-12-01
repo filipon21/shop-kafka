@@ -1,6 +1,6 @@
 package com.example.shop.catalog.controller;
 
-import com.example.shop.order.model.request.CreateProductRequest;
+import com.example.shop.catalog.model.request.CreateProductRequest;
 import com.example.shop.catalog.model.response.ProductResponse;
 import com.example.shop.catalog.service.ProductService;
 import jakarta.validation.Valid;

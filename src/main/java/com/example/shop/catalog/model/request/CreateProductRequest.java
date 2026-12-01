@@ -1,4 +1,4 @@
-package com.example.shop.order.model.request;
+package com.example.shop.catalog.model.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

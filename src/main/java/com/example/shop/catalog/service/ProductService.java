@@ -3,7 +3,7 @@ package com.example.shop.catalog.service;
 import com.example.shop.catalog.exception.ProductNotFoundException;
 import com.example.shop.catalog.mapper.ProductMapper;
 import com.example.shop.catalog.model.entity.Product;
-import com.example.shop.order.model.request.CreateProductRequest;
+import com.example.shop.catalog.model.request.CreateProductRequest;
 import com.example.shop.catalog.model.response.ProductResponse;
 import com.example.shop.catalog.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
