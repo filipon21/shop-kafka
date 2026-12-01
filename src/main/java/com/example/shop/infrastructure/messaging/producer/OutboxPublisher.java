@@ -1,9 +1,9 @@
 package com.example.shop.infrastructure.messaging.producer;
 
 
-import com.example.shop.infrastructure.messaging.repository.OutboxEventRepository;
-import com.example.shop.infrastructure.outbox.entity.OutboxEvent;
-import com.example.shop.infrastructure.outbox.enumeration.OutboxStatus;
+import com.example.shop.infrastructure.repository.OutboxEventRepository;
+import com.example.shop.infrastructure.model.entity.OutboxEvent;
+import com.example.shop.infrastructure.model.enumeration.OutboxStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;

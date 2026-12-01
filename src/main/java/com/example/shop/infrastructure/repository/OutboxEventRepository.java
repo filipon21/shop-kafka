@@ -1,7 +1,7 @@
-package com.example.shop.infrastructure.messaging.repository;
+package com.example.shop.infrastructure.repository;
 
-import com.example.shop.infrastructure.outbox.entity.OutboxEvent;
-import com.example.shop.infrastructure.outbox.enumeration.OutboxStatus;
+import com.example.shop.infrastructure.model.entity.OutboxEvent;
+import com.example.shop.infrastructure.model.enumeration.OutboxStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
