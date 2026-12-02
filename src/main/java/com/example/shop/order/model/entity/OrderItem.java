@@ -24,7 +24,7 @@ public class OrderItem extends BaseAuditableEntity {
     @Column(nullable = false)
     private int quantity;
 
-    @Column(nullable = false, precision = 19, scale = 2)
+    @Column(nullable = false, precision = 19, scale = 4)
     private BigDecimal price;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

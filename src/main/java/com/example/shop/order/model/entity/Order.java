@@ -31,7 +31,7 @@ public class Order extends BaseAuditableEntity {
     @Column(nullable = false)
     private OrderStatus status;
 
-    @Column(nullable = false, precision = 19, scale = 2)
+    @Column(nullable = false, precision = 19, scale = 4)
     private BigDecimal total;
 
     @Builder.Default

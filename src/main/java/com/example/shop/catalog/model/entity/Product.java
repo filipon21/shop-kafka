@@ -25,7 +25,7 @@ public class Product extends BaseAuditableEntity {
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false, precision = 19, scale = 2)
+    @Column(nullable = false, precision = 19, scale = 4)
     private BigDecimal price;
 
     @OneToMany(mappedBy = "product")
